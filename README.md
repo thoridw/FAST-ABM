@@ -39,7 +39,9 @@ To run this complex model, please follow these steps:
 ## Citation
 
 If you use this analysis, please cite:
-[insert]
+
+Wagenblast, T., Warnier, M., & Filatova, T. (2026). Evolving social norm perceptions create potential tipping points for transformational climate change adaptation. SSRN. https://dx.doi.org/10.2139/ssrn.6751340
+
 
 ## Acknowledgements
 This work was supported by the Dutch Research Council NWO VIDI grant number 191015. The survey data collection was supported by the European Research Council (ERC) under the European Union’s Horizon 2020 Research and Innovation Program (grant agreement number: 758014). 

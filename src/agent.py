@@ -412,7 +412,7 @@ class Households(Agent):
         if self.worry_decrease_rate:
             self.worry -= self.worry * self.worry_decrease_rate
             # worry should not be 0
-            if self.worry > self.model.min_worry_after_flood:
+            if self.worry < self.model.min_worry_after_flood:
                 self.worry = self.model.min_worry_after_flood
             # print('after decrease', self.worry)
     
