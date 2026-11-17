@@ -36,7 +36,7 @@ class AdaptationModel(Model):
                  # what HH "talk" about and hence get influenced in by their connections
                  exchange_what = 'threat+coping', #'threat' or 'coping'
                  social_norm_calculation = 'connections', # 'district', 'all'
-                 per_HH_adapted_to_SN_prob_midpoint = 0.5, #midpoint of the s-curve (logistic function) shwoing the relation between % HH adapted and the SN probability
+                 per_HH_adapted_to_SN_prob_midpoint = 0.5, # midpoint of the logistic social-norm curve; False uses the adapted fraction directly
                  weight_SN_vs_PMT = 'empirical', # weight assigned to social norm probability: value between 0 and 1, 'empirical': taking survey response as basis 
                  opinion_dynamics_model = 'assimilative', # 'similarity_biased'
                  weight_opinion_others = 0.5,

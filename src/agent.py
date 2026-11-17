@@ -78,6 +78,10 @@ class Households(Agent):
                               'wet-proofing': HH_PMTrelated.iloc[PMTrelated_index]['perc_cost_WP']}
         self.measures_taken = {'dry-proofing': HH_PMTrelated.iloc[PMTrelated_index]['implemented_DP'],
                               'wet-proofing': HH_PMTrelated.iloc[PMTrelated_index]['implemented_WP']}
+
+        # threshold for taking measures
+        measure_rng = random.Random(self.seed)
+        self.measure_draws = { measure: measure_rng.random() for measure in self.measures_taken}
         
         if self.model.set_hh_adapted_at_start is not False:
             num_set_measures = random.uniform(0, 1)
@@ -99,13 +103,16 @@ class Households(Agent):
         # print(self.personal_flood_remembrance_period)
         # social influence/norms related
         self.fraction_in_network_adapted = 0 # update later
-        if self.model.per_HH_adapted_to_SN_prob_midpoint == 'uniform':
-            print('uniform')
-            self.own_per_HH_adapted_to_SN_prob_midpoint = round(random.uniform(0.3, 0.8), 2)
+        if self.model.per_HH_adapted_to_SN_prob_midpoint is False:
+            self.own_per_HH_adapted_to_SN_prob_midpoint = False
         else:
-            self.own_per_HH_adapted_to_SN_prob_midpoint = self.model.per_HH_adapted_to_SN_prob_midpoint
-        
-        print('midpoint', self.own_per_HH_adapted_to_SN_prob_midpoint)
+            if self.model.per_HH_adapted_to_SN_prob_midpoint == 'uniform':
+                print('uniform')
+                self.own_per_HH_adapted_to_SN_prob_midpoint = round(random.uniform(0.3, 0.8), 2)
+            else:
+                self.own_per_HH_adapted_to_SN_prob_midpoint = self.model.per_HH_adapted_to_SN_prob_midpoint
+            
+            print('midpoint', self.own_per_HH_adapted_to_SN_prob_midpoint)
 
         self.protection_motivation = {'dry-proofing': 0,
                                       'wet-proofing': 0} # calculate later
@@ -189,12 +196,19 @@ class Households(Agent):
                         if 1 in agent.measures_taken.values(): #check if an adaptation measures is taken by that connecting agen
                             nr_connections_adapted += 1
                 # print(self.nr_connected_HHagents, nr_connections_adapted)
-                self.prob_from_social_norm = logistic_adapted_to_SN(nr_connections_adapted/self.nr_connected_HHagents, self.own_per_HH_adapted_to_SN_prob_midpoint)
+                adapted_fraction = nr_connections_adapted / self.nr_connected_HHagents
+                if self.model.per_HH_adapted_to_SN_prob_midpoint is False:
+                    self.prob_from_social_norm = adapted_fraction
+                else:
+                    self.prob_from_social_norm = logistic_adapted_to_SN(adapted_fraction, self.own_per_HH_adapted_to_SN_prob_midpoint)
             #print(self.prob_from_social_norm)
             
         if self.model.social_norm_calculation == 'all':
             # calculate social pressure to adapt ie how many have adapted overall
-            self.prob_from_social_norm = logistic_adapted_to_SN(self.model.fraction_adapted_any, self.own_per_HH_adapted_to_SN_prob_midpoint)
+            if self.model.per_HH_adapted_to_SN_prob_midpoint is False:
+                self.prob_from_social_norm = self.model.fraction_adapted_any
+            else:
+                self.prob_from_social_norm = logistic_adapted_to_SN(self.model.fraction_adapted_any, self.own_per_HH_adapted_to_SN_prob_midpoint)
             # print(self.prob_from_social_norm, self.model.fraction_adapted_any)
         if self.model.social_norm_calculation == 'district':
             # calculate social pressure to adapt ie how many HH in the district ie. with same location have adapted
@@ -204,7 +218,11 @@ class Households(Agent):
                     if 1 in agent.measures_taken.values(): #check if an adaptation measures is taken by that agent
                         nr_adapted_in_district += 1
             # print(self.district_HHagents, nr_adapted_in_district)
-            self.prob_from_social_norm = logistic_adapted_to_SN(nr_adapted_in_district/self.nr_HH_in_district, self.own_per_HH_adapted_to_SN_prob_midpoint)
+            adapted_fraction = nr_adapted_in_district / self.nr_HH_in_district
+            if self.model.per_HH_adapted_to_SN_prob_midpoint is False:
+                self.prob_from_social_norm = adapted_fraction
+            else:
+                self.prob_from_social_norm = logistic_adapted_to_SN(adapted_fraction, self.own_per_HH_adapted_to_SN_prob_midpoint)
             #print(self.prob_from_social_norm)
         # round to 4 decimals
         self.prob_from_social_norm = round(self.prob_from_social_norm, 4)
@@ -225,9 +243,7 @@ class Households(Agent):
         The measure is "taken" meaning that the corresponding values in the dataframe are adapted and the damage is reduced.
 
         """
-        random.seed(self.seed)
-        
-        if random.random() < self.probability_to_take_measure[measure]:
+        if self.measure_draws[measure] < self.probability_to_take_measure[measure]:
             #print('want to take measure')
             #print('savings', self.savings, 'costs', CCA_costs[measure])
             if self.savings > self.model.CCA_costs[measure]:
