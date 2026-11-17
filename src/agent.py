@@ -120,11 +120,15 @@ class Households(Agent):
         self.probability_to_take_measure = {'dry-proofing': 0,
                                             'wet-proofing': 0} # calculate later
         # if measure taken, make it anything between 0 and age measure
+        for measure in self.end_age_measures.keys():
+            self.end_age_measures[measure] = self.model.measures_aging[measure] + random.randint(-3, 3) # add some variation to the end of life of measures
+
+        # if measure taken, make it anything between 0 and age measure
         self.age_of_measures = {'dry-proofing': 0,
                                 'wet-proofing': 0}
         for measure in self.measures_taken.keys():
             if self.measures_taken[measure] == 1:
-                age = random.randint(0, self.model.measures_aging[measure])
+                age = random.randint(0, self.end_age_measures[measure])
                 # print(measure, 'age', age)
                 self.age_of_measures[measure] = age
         # print(self.measures_taken)
@@ -266,8 +270,8 @@ class Households(Agent):
             else: # aging of measures
                 if self.measures_taken[measure] == 1:
                     self.age_of_measures[measure] += 1 # age measures by 1 
-                #print(self.age_of_measures[measure], self.model.measures_aging[measure])
-                if self.age_of_measures[measure] == self.model.measures_aging[measure]:
+                #print(self.age_of_measures[measure], self.end_age_measures[measure])
+                if self.age_of_measures[measure] == self.end_age_measures[measure]:
                     # if measures age same as end of life age, remove the measure and set the age back to 0
                     #print(measure, 'reached end of life')
                     self.measures_taken[measure] = 0

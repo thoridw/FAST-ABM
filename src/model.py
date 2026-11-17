@@ -80,7 +80,6 @@ class AdaptationModel(Model):
                               'wet-proofing': 0.5},
                  measures_aging = {'dry-proofing': 10, # 0 if no aging, int for number of years they age
                               'wet-proofing': 10},
-                transformative_threshold = 0.8, # adaptation uptake (any) after which the adaptation can be considered transformative
                 collect_agent_data = 0 # if 1, collect agent data, if 0, don't collect agent data 
                  ):
         
@@ -129,7 +128,6 @@ class AdaptationModel(Model):
         self.weight_SN_vs_PMT = weight_SN_vs_PMT
         self.social_norm_calculation = social_norm_calculation
         self.per_HH_adapted_to_SN_prob_midpoint = per_HH_adapted_to_SN_prob_midpoint
-        self.transformative_threshold = transformative_threshold
         self.collect_agent_data = collect_agent_data
         
         self.cumulative_damage = 0
@@ -718,13 +716,7 @@ class AdaptationModel(Model):
         self.avg_intention_PMT_WP = round(sum_intention_PMT_WP/self.nr_households, 4)
         self.avg_intention_overall_DP = round(sum_intention_overall_DP/self.nr_households, 4)
         self.avg_intention_overall_WP = round(sum_intention_overall_WP/self.nr_households, 4)
-        
-        # check if adaptation transformative
-        if self.fraction_adapted_any >= self.transformative_threshold:
-            self.transformative_adaptation = 1
-        else: 
-            self.transformative_adaptation = 0
-        # print(self.fraction_adapted_any, self.transformative_adaptation)
+    
 
         self.edges = list(self.social_network.edges())
 

@@ -81,7 +81,6 @@ def model_datacollector():
          'nr_HH_severely_affected': lambda m: m.HH_severe_fl_exp,
          'nr_HH_severely_affected_adapted_any': lambda m: m.HH_severe_fl_adapted_any,
 
-         'transformative_adaptation': lambda m: m.transformative_adaptation,
          # Adaptation Intentions:
          'avg_intention_SN': lambda m: m.avg_intention_SN,
          'avg_intention_PMT_DP': lambda m: m.avg_intention_PMT_DP,

@@ -65,7 +65,6 @@ if __name__ == '__main__':
                        'damage_reduction': [{'dry-proofing': 0.5, 'wet-proofing': 0.4}],
                        'measures_aging': [{'dry-proofing': 20, # 0 if no aging, int for number of years they age
                                     'wet-proofing': 20}],
-                        'transformative_threshold': [0.7],
                         'collect_agent_data': [0]
                        }
     

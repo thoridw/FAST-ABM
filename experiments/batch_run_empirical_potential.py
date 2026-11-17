@@ -21,8 +21,8 @@ if __name__ == '__main__':
                        'prop_inc_for_damage_adaptation': [0.05], 
                        'exchange_what': ['threat+coping'], #'threat' or 'coping'
                        'social_norm_calculation': ['district'], #'connections', # 'district', 'all'
-                       'per_HH_adapted_to_SN_prob_midpoint': [0.3],
-                       'weight_SN_vs_PMT': [0.8], #'empirical'
+                       'per_HH_adapted_to_SN_prob_midpoint': [0.3, 0.5, 'uniform'],
+                       'weight_SN_vs_PMT': [0.8, 'empirical'], #'empirical'
                        
                        'opinion_dynamics_model': ['similarity_biased'], #'assimilative'
                        'weight_opinion_others': [0.5],
@@ -63,12 +63,11 @@ if __name__ == '__main__':
                        'damage_reduction': [{'dry-proofing': 0.5, 'wet-proofing': 0.4}],
                        'measures_aging': [{'dry-proofing': 20, # 0 if no aging, int for number of years they age
                                     'wet-proofing': 20}],
-                        'transformative_threshold': [0.7],
                         'collect_agent_data': [0]
                        }
     
     num_iterations = 1
-    steps = 60
+    steps = 50
     
     results = batch_run(AdaptationModel,
                         number_processes=None,
@@ -76,7 +75,7 @@ if __name__ == '__main__':
                         display_progress=True,
                         iterations = num_iterations,
                         max_steps=steps,
-                        data_collection_period=5)
+                        data_collection_period=1)
     
     results_df = pd.DataFrame(results)
     
