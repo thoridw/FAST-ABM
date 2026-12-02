@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 """
-Created on Sun Jun 26 13:35:23 2022
-
 @author: thoridwagenblast
 """
 
@@ -17,14 +15,14 @@ def q3(x):
     return x.quantile(0.75)
 
 if __name__ == '__main__':
-    parameter_sweep = {'seed': range(12345, 12345+10),
+    parameter_sweep = {'seed': range(12345, 12345+50),
                        'nr_households': [1000],
                        'set_hh_adapted_at_start': np.arange(0, 1.01, 0.05),
                        'prop_inc_for_damage_adaptation': [0.05], 
                        'exchange_what': ['threat+coping'], #'threat' or 'coping'
-                       'social_norm_calculation': ['district'], #'connections', # 'district', 'all'
-                       'per_HH_adapted_to_SN_prob_midpoint': np.arange(0.3, 0.81, 0.05),
-                       'weight_SN_vs_PMT': np.arange(0.3, 0.81, 0.05), #'empirical'
+                       'social_norm_calculation': ['all'], #'connections', # 'district', 'all'
+                       'per_HH_adapted_to_SN_prob_midpoint': [False],
+                       'weight_SN_vs_PMT': [0], #'empirical'
                        
                        'opinion_dynamics_model': ['similarity_biased'], #'assimilative'
                        'weight_opinion_others': [0.5],
@@ -69,7 +67,7 @@ if __name__ == '__main__':
                        }
     
     num_iterations = 1
-    steps = 60
+    steps = 50
     
     results = batch_run(AdaptationModel,
                         number_processes=None,
@@ -89,7 +87,7 @@ if __name__ == '__main__':
     results_df = results_df.drop(columns = ['RunId', 'iteration'])
     # results_df = results_df.drop_duplicates(ignore_index = True)
     
-    results_df.to_csv('../results/model_data_exp_district_i.csv')
+    results_df.to_csv('../results/model_data_exp_all_no_SN.csv')
     
 
 

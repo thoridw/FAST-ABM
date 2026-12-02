@@ -298,7 +298,6 @@ class Households(Agent):
         if self.flood_depth == 0:
             self.flood_damage_factor = 0
         self.flood_damage_factor_with_measures = self.flood_damage_factor
-        # TODO check if this makes sense (order)
         if self.measures_taken['dry-proofing'] == 1:
             self.flood_damage_factor_with_measures = (1-self.model.damage_reduction['dry-proofing']) * self.flood_damage_factor
         if self.measures_taken['wet-proofing'] == 1:

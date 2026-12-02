@@ -63,9 +63,9 @@ def model_datacollector():
     
     model_datacollector = { 
         # Network
-        'edges': lambda m: m.social_network.number_of_edges(),
-        'avg_clustering': lambda m: m.avg_clustering_nw,
-        'density_nw': lambda m: m.density_nw,
+        #'edges': lambda m: m.social_network.number_of_edges(),
+        #'avg_clustering': lambda m: m.avg_clustering_nw,
+        #'density_nw': lambda m: m.density_nw,
         #'diameters_counter': lambda m: m.diameters_nw_counter,
 
          # Damage

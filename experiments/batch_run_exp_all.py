@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 """
-Created on Sun Jun 26 13:35:23 2022
-
 @author: thoridwagenblast
 """
 
@@ -17,12 +15,12 @@ def q3(x):
     return x.quantile(0.75)
 
 if __name__ == '__main__':
-    parameter_sweep = {'seed': range(12365, 12365+10),
+    parameter_sweep = {'seed': range(12345, 12345+50),
                        'nr_households': [1000],
                        'set_hh_adapted_at_start': np.arange(0, 1.01, 0.05),
                        'prop_inc_for_damage_adaptation': [0.05], 
                        'exchange_what': ['threat+coping'], #'threat' or 'coping'
-                       'social_norm_calculation': ['district'], #'connections', # 'district', 'all'
+                       'social_norm_calculation': ['all'], #'connections', # 'district', 'all'
                        'per_HH_adapted_to_SN_prob_midpoint': np.arange(0.3, 0.81, 0.05),
                        'weight_SN_vs_PMT': np.arange(0.3, 0.81, 0.05), #'empirical'
                        
@@ -71,25 +69,30 @@ if __name__ == '__main__':
     num_iterations = 1
     steps = 50
     
-    results = batch_run(AdaptationModel,
-                        number_processes=None,
-                        parameters=parameter_sweep,
-                        display_progress=True,
-                        iterations = num_iterations,
-                        max_steps=steps,
-                        data_collection_period=5)
-    
-    results_df = pd.DataFrame(results)
-    
-    results_df['flood_time'] = results_df['flood_time'].astype(str)
-    results_df['flood_depth_in_m'] = results_df['flood_depth_in_m'].astype(str)
-    results_df['measures_aging'] =  results_df['measures_aging'].astype(str)
-    results_df['damage_reduction'] = results_df['damage_reduction'].astype(str)
-    
-    results_df = results_df.drop(columns = ['RunId', 'iteration'])
-    # results_df = results_df.drop_duplicates(ignore_index = True)
-    
-    results_df.to_csv('../results/model_data_exp_district_tipping_3.csv')
+    for seed in parameter_sweep["seed"]:
+        chunk_parameters = {**parameter_sweep, "seed": [seed]}
+
+        results = batch_run(
+            AdaptationModel,
+            number_processes=None,
+            parameters=chunk_parameters,
+            display_progress=True,
+            iterations=num_iterations,
+            max_steps=steps,
+            data_collection_period=5,
+        )
+
+        results_df = pd.DataFrame.from_records(results)
+
+        for column in ("flood_time", "flood_depth_in_m", "measures_aging", "damage_reduction"):
+            results_df[column] = results_df[column].astype(str)
+
+        results_df.drop(columns=["RunId", "iteration"], inplace=True)
+
+        output = f"../results/model_data_exp_all_seed_{seed}.csv"
+        results_df.to_csv(output, index=False)
+
+        del results_df, results
     
 
 
