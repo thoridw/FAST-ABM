@@ -63,9 +63,9 @@ def model_datacollector():
     
     model_datacollector = { 
         # Network
-        'edges': lambda m: m.social_network.number_of_edges(),
-        'avg_clustering': lambda m: m.avg_clustering_nw,
-        'density_nw': lambda m: m.density_nw,
+        # 'edges': lambda m: m.social_network.number_of_edges(),
+        # 'avg_clustering': lambda m: m.avg_clustering_nw,
+        # 'density_nw': lambda m: m.density_nw,
         #'diameters_counter': lambda m: m.diameters_nw_counter,
 
          # Damage
@@ -95,7 +95,7 @@ def model_datacollector():
          'nr_HH_severely_affected': lambda m: m.HH_severe_fl_exp,
          'nr_HH_severely_affected_adapted_any': lambda m: m.HH_severe_fl_adapted_any,
 
-         'transformative_adaptation': lambda m: m.transformative_adaptation,
+         # 'transformative_adaptation': lambda m: m.transformative_adaptation,
          # Adaptation Intentions:
          'avg_intention_SN': lambda m: m.avg_intention_SN,
          'avg_intention_PMT_DP': lambda m: m.avg_intention_PMT_DP,

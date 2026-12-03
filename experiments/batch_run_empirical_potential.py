@@ -21,8 +21,8 @@ if __name__ == '__main__':
                        'prop_inc_for_damage_adaptation': [0.05], 
                        'exchange_what': ['threat+coping'], #'threat' or 'coping'
                        'social_norm_calculation': ['district'], #'connections', # 'district', 'all'
-                       'per_HH_adapted_to_SN_prob_midpoint': [0.3, 0.5, 'uniform'],
-                       'weight_SN_vs_PMT': [0.8, 'empirical'], #'empirical'
+                       'per_HH_adapted_to_SN_prob_midpoint': [0.3, 'uniform'],
+                       'weight_SN_vs_PMT': [0.5, 0.8, 'empirical'], #'empirical'
                        
                        'opinion_dynamics_model': ['similarity_biased'], #'assimilative'
                        'weight_opinion_others': [0.5],
